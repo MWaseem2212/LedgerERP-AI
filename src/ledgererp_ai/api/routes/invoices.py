@@ -1,6 +1,12 @@
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
-
+from fastapi import UploadFile, File
+from ledgererp_ai.api.schemas import InvoiceUploadResponse
+from ledgererp_ai.services.invoice_upload_service import (
+    invoice_upload_service,
+)
+from ledgererp_ai.api.schemas import PDFExtractionResponse
+from ledgererp_ai.services.pdf_extraction_service import pdf_extraction_service
 from ledgererp_ai.api.dependencies import get_db
 
 from ledgererp_ai.api.schemas import (
@@ -9,8 +15,28 @@ from ledgererp_ai.api.schemas import (
     InvoiceResponse,
 )
 
+from ledgererp_ai.api.schemas import DocumentProcessingResponse
+from ledgererp_ai.services.document_processing_service import (
+    document_processing_service,
+)
 from ledgererp_ai.services.invoice_service import InvoiceService
+from ledgererp_ai.api.schemas import InvoiceAIExtractionResponse
+from ledgererp_ai.services.invoice_ai_extraction_service import (
+    invoice_ai_extraction_service,
+)
+from ledgererp_ai.api.schemas import InvoiceValidationResponse
+from ledgererp_ai.services.invoice_validation_service import (
+    invoice_validation_service,
+)
+from ledgererp_ai.api.schemas import InvoiceDuplicateResponse
+from ledgererp_ai.services.invoice_duplicate_service import (
+    invoice_duplicate_service,
+)
+from ledgererp_ai.api.schemas import InvoicePersistenceResponse
 
+from ledgererp_ai.services.invoice_persistence_service import (
+    invoice_persistence_service,
+)
 
 router = APIRouter(
     prefix="/invoices",
@@ -18,6 +44,26 @@ router = APIRouter(
 )
 
 service = InvoiceService()
+
+
+# UPLOAD INVOICE PDF
+@router.post(
+    "/upload",
+    response_model=InvoiceUploadResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+async def upload_invoice_pdf(
+    file: UploadFile = File(...),
+):
+    return await invoice_upload_service.upload(file)
+
+
+@router.post(
+    "/extract/{file_hash}",
+    response_model=PDFExtractionResponse,
+)
+def extract_invoice_pdf(file_hash: str):
+    return pdf_extraction_service.extract(file_hash)
 
 
 # CREATE INVOICE
@@ -130,3 +176,53 @@ def delete_invoice(
         )
 
     return None
+
+
+@router.post(
+    "/process/{file_hash}",
+    response_model=DocumentProcessingResponse,
+)
+def process_invoice_document(file_hash: str):
+    return document_processing_service.process(file_hash)
+
+
+@router.post(
+    "/extract-data/{file_hash}",
+    response_model=InvoiceAIExtractionResponse,
+)
+def extract_invoice_data(file_hash: str):
+    return invoice_ai_extraction_service.extract(file_hash)
+
+
+@router.post(
+    "/validate/{file_hash}",
+    response_model=InvoiceValidationResponse,
+)
+def validate_invoice(file_hash: str):
+    return invoice_validation_service.validate(file_hash)
+
+
+@router.post(
+    "/check-duplicate/{file_hash}",
+    response_model=InvoiceDuplicateResponse,
+)
+def check_invoice_duplicate(
+    file_hash: str,
+    db: Session = Depends(get_db),
+):
+    return invoice_duplicate_service.detect(db, file_hash)
+
+
+@router.post(
+    "/persist/{file_hash}",
+    response_model=InvoicePersistenceResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+def persist_invoice(
+    file_hash: str,
+    db: Session = Depends(get_db),
+):
+    return invoice_persistence_service.persist(
+        db,
+        file_hash,
+    )
