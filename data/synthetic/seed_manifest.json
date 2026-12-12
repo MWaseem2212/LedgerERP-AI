@@ -1,0 +1,395 @@
+{
+  "dataset_version": "1.0.0",
+  "generator_version": "1.0.0",
+  "note": "No timestamps on purpose: re-running must give identical bytes.",
+  "erpnext": {
+    "url": "https://ledgererpai.m.frappe.cloud",
+    "company": "LedgerERP Traders",
+    "currency": "PKR",
+    "connected_during_generation": false
+  },
+  "logical_dataset_sha256": "db143568e12cdeb2d72e4d5566e7b82a450bac1443477f98d04a1997e459c575",
+  "counts": {
+    "purchase_invoices": 13,
+    "external_invoices_not_in_erpnext": 1,
+    "payments": 5,
+    "bank_transactions": 17,
+    "pdf_files": 10
+  },
+  "records": {
+    "existing_in_erpnext": {
+      "purchase_invoices": [
+        {
+          "key": "E1",
+          "supplier": "Apex Office Supplies",
+          "bill_no": "INV-1001",
+          "erpnext_id": "ACC-PINV-2026-00001",
+          "record_status": "EXISTING_IN_ERPNEXT",
+          "erpnext_status": "Unpaid",
+          "posting_date": "2026-12-01",
+          "due_date": "2026-12-15",
+          "subtotal": "128205.13",
+          "gst": "21794.87",
+          "rounding_adjustment": "0.00",
+          "rounded_total": "150000.00",
+          "scenarios": [
+            "S1",
+            "S7"
+          ]
+        },
+        {
+          "key": "E2",
+          "supplier": "BluePeak Logistics",
+          "bill_no": "INV-1002",
+          "erpnext_id": "ACC-PINV-2026-00002",
+          "record_status": "EXISTING_IN_ERPNEXT",
+          "erpnext_status": "Partly Paid",
+          "posting_date": "2026-12-02",
+          "due_date": "2026-12-17",
+          "subtotal": "85470.08",
+          "gst": "14529.91",
+          "rounding_adjustment": "0.01",
+          "rounded_total": "100000.00",
+          "scenarios": [
+            "S3"
+          ]
+        },
+        {
+          "key": "E3",
+          "supplier": "Cedar Industrial Parts",
+          "bill_no": "INV-1003",
+          "erpnext_id": "ACC-PINV-2026-00003",
+          "record_status": "EXISTING_IN_ERPNEXT",
+          "erpnext_status": "Paid",
+          "posting_date": "2026-12-03",
+          "due_date": "2026-12-18",
+          "subtotal": "42735.04",
+          "gst": "7264.96",
+          "rounding_adjustment": "0.00",
+          "rounded_total": "50000.00",
+          "scenarios": [
+            "S4"
+          ]
+        }
+      ],
+      "payments": [
+        {
+          "key": "EP1",
+          "erpnext_id": "ACC-PAY-2026-00001",
+          "supplier": "BluePeak Logistics",
+          "paid_amount": "40000.00",
+          "allocated_amount": "40000.00",
+          "unallocated_amount": "0.00",
+          "reference_no": "BP-INV1002-PARTIAL-01",
+          "status": "Submitted",
+          "note": "Posting date not given in the spec - confirm in ERPNext."
+        },
+        {
+          "key": "EP2",
+          "erpnext_id": "ACC-PAY-2026-00002",
+          "supplier": "Cedar Industrial Parts",
+          "paid_amount": "55000.00",
+          "allocated_amount": "50000.00",
+          "unallocated_amount": "5000.00",
+          "reference_no": "CED-INV1003-OVERPAY-01",
+          "status": "Submitted",
+          "note": "PKR 5,000 unallocated (advance). Posting date not given - confirm in ERPNext."
+        }
+      ]
+    },
+    "needs_erpnext_seeding": [
+      {
+        "key": "P1",
+        "supplier": "Apex Office Supplies",
+        "bill_no": "INV-1002",
+        "erpnext_id": null,
+        "record_status": "PLANNED_NEEDS_ERPNEXT_SEEDING",
+        "erpnext_status": "Unpaid (planned)",
+        "posting_date": "2026-12-04",
+        "due_date": "2026-12-19",
+        "subtotal": "64102.56",
+        "gst": "10897.44",
+        "rounding_adjustment": "0.00",
+        "rounded_total": "75000.00",
+        "scenarios": [
+          "S2"
+        ]
+      },
+      {
+        "key": "P2",
+        "supplier": "Summit IT Services",
+        "bill_no": "SIT-2026-0411",
+        "erpnext_id": null,
+        "record_status": "PLANNED_NEEDS_ERPNEXT_SEEDING",
+        "erpnext_status": "Unpaid (planned)",
+        "posting_date": "2026-12-04",
+        "due_date": "2026-12-19",
+        "subtotal": "21367.52",
+        "gst": "3632.48",
+        "rounding_adjustment": "0.00",
+        "rounded_total": "25000.00",
+        "scenarios": [
+          "S13"
+        ]
+      },
+      {
+        "key": "P3",
+        "supplier": "Summit IT Services",
+        "bill_no": "SIT-2026-0412",
+        "erpnext_id": null,
+        "record_status": "PLANNED_NEEDS_ERPNEXT_SEEDING",
+        "erpnext_status": "Unpaid (planned)",
+        "posting_date": "2026-12-05",
+        "due_date": "2026-12-20",
+        "subtotal": "21367.52",
+        "gst": "3632.48",
+        "rounding_adjustment": "0.00",
+        "rounded_total": "25000.00",
+        "scenarios": [
+          "S13"
+        ]
+      },
+      {
+        "key": "P4",
+        "supplier": "Nova Packaging",
+        "bill_no": "NP-5521",
+        "erpnext_id": null,
+        "record_status": "PLANNED_NEEDS_ERPNEXT_SEEDING",
+        "erpnext_status": "Unpaid (planned)",
+        "posting_date": "2026-12-03",
+        "due_date": "2026-12-18",
+        "subtotal": "40000.00",
+        "gst": "6800.00",
+        "rounding_adjustment": "0.00",
+        "rounded_total": "46800.00",
+        "scenarios": [
+          "S6"
+        ]
+      },
+      {
+        "key": "P5",
+        "supplier": "Nova Packaging",
+        "bill_no": "NP-5530",
+        "erpnext_id": null,
+        "record_status": "PLANNED_NEEDS_ERPNEXT_SEEDING",
+        "erpnext_status": "Unpaid (planned)",
+        "posting_date": "2026-12-06",
+        "due_date": "2026-12-21",
+        "subtotal": "50000.00",
+        "gst": "8500.00",
+        "rounding_adjustment": "0.00",
+        "rounded_total": "58500.00",
+        "scenarios": [
+          "S8"
+        ]
+      },
+      {
+        "key": "P6",
+        "supplier": "Cedar Industrial Parts",
+        "bill_no": "CIP-7781",
+        "erpnext_id": null,
+        "record_status": "PLANNED_NEEDS_ERPNEXT_SEEDING",
+        "erpnext_status": "Unpaid (planned)",
+        "posting_date": "2026-12-04",
+        "due_date": "2026-12-19",
+        "subtotal": "30000.00",
+        "gst": "5100.00",
+        "rounding_adjustment": "0.00",
+        "rounded_total": "35100.00",
+        "scenarios": [
+          "S11"
+        ]
+      },
+      {
+        "key": "P7",
+        "supplier": "BluePeak Logistics",
+        "bill_no": "BPL-3340",
+        "erpnext_id": null,
+        "record_status": "PLANNED_NEEDS_ERPNEXT_SEEDING",
+        "erpnext_status": "Unpaid (planned)",
+        "posting_date": "2026-12-05",
+        "due_date": "2026-12-20",
+        "subtotal": "20000.00",
+        "gst": "3400.00",
+        "rounding_adjustment": "0.00",
+        "rounded_total": "23400.00",
+        "scenarios": [
+          "S10"
+        ]
+      },
+      {
+        "key": "P8",
+        "supplier": "Summit IT Services",
+        "bill_no": "SIT-2026-0398",
+        "erpnext_id": null,
+        "record_status": "PLANNED_NEEDS_ERPNEXT_SEEDING",
+        "erpnext_status": "Unpaid (planned)",
+        "posting_date": "2026-12-02",
+        "due_date": "2026-12-17",
+        "subtotal": "70000.00",
+        "gst": "11900.00",
+        "rounding_adjustment": "0.00",
+        "rounded_total": "81900.00",
+        "scenarios": [
+          "S12"
+        ]
+      },
+      {
+        "key": "P9",
+        "supplier": "Apex Office Supplies",
+        "bill_no": "INV-1004",
+        "erpnext_id": null,
+        "record_status": "PLANNED_NEEDS_ERPNEXT_SEEDING",
+        "erpnext_status": "Unpaid (planned)",
+        "posting_date": "2026-12-08",
+        "due_date": "2026-12-23",
+        "subtotal": "25000.00",
+        "gst": "4250.00",
+        "rounding_adjustment": "0.00",
+        "rounded_total": "29250.00",
+        "scenarios": []
+      },
+      {
+        "key": "P10",
+        "supplier": "BluePeak Logistics",
+        "bill_no": "BPL-3355",
+        "erpnext_id": null,
+        "record_status": "PLANNED_NEEDS_ERPNEXT_SEEDING",
+        "erpnext_status": "Unpaid (planned)",
+        "posting_date": "2026-12-07",
+        "due_date": "2026-12-22",
+        "subtotal": "10000.00",
+        "gst": "1700.00",
+        "rounding_adjustment": "0.00",
+        "rounded_total": "11700.00",
+        "scenarios": [
+          "EC1"
+        ]
+      }
+    ],
+    "planned_test_spec_never_seeded": [
+      {
+        "key": "PP3",
+        "supplier": "Apex Office Supplies",
+        "paid_amount": "150000.00",
+        "allocated_amount": "150000.00",
+        "reference_no": "INV-1001",
+        "scenario": "S1",
+        "expected_state": "Proposal pending human approval"
+      },
+      {
+        "key": "PP4",
+        "supplier": "Cedar Industrial Parts",
+        "paid_amount": "35100.00",
+        "allocated_amount": "35100.00",
+        "reference_no": "CIP-7781",
+        "scenario": "S11",
+        "expected_state": "Expected exactly once after approval (test spec)"
+      },
+      {
+        "key": "PP5",
+        "supplier": "Summit IT Services",
+        "paid_amount": "81900.00",
+        "allocated_amount": "81900.00",
+        "reference_no": "SIT-2026-0398",
+        "scenario": "S12",
+        "expected_state": "Write-back attempt fails (simulated API outage)"
+      }
+    ],
+    "never_in_erpnext": [
+      {
+        "key": "X1",
+        "supplier": "Zarghun Chemical Works",
+        "bill_no": "ZCW-0091",
+        "erpnext_id": null,
+        "record_status": "NOT_IN_ERPNEXT_NEVER_SEED",
+        "erpnext_status": "Unpaid (planned)",
+        "posting_date": "2026-12-05",
+        "due_date": "2026-12-20",
+        "subtotal": "35000.00",
+        "gst": "5950.00",
+        "rounding_adjustment": "0.00",
+        "rounded_total": "40950.00",
+        "scenarios": [
+          "S9"
+        ]
+      }
+    ]
+  },
+  "bank_statement": {
+    "file": "bank_statements/bank_statement_2026-12.csv",
+    "bank_name": "Example Commercial Bank Ltd (fictional)",
+    "account_title": "LedgerERP Traders",
+    "account_number_masked": "XXXX-XXXX-0000",
+    "statement_period": "2026-12-01 to 2026-12-10",
+    "opening_balance": "2500000.00",
+    "transaction_fingerprints": [
+      "acf56665bcf0c4e7b5bee1504050749971fc1ff5508684986ad809bb9e308bc2",
+      "5afec245ce25bf25848ee1abe98f0c31ecd47f749598e0ed393ab4a69ef16c60",
+      "76f720fc62ac6460d01be619fb5176d583c29bcea0f4642494527a7234ba5219",
+      "fc2a2095433d4813b88a0bf04fa259e9f778b701978d02922cbca0e98a0b338a",
+      "5ddacd266986b875ba587405d6f4e797b0d7df2d473b7c9cba7b4bb16010e928",
+      "59a5a879790a2e267647a14f2616d4eee65305c9da16e7ec9a546b6d27e77a4e",
+      "59a5a879790a2e267647a14f2616d4eee65305c9da16e7ec9a546b6d27e77a4e",
+      "71f0ca15f48cd116fa0035d47a566c0f3e82d78267d8c8c877a687c58cd0fcae",
+      "0da11307bff1b5a15182eb0cc047f0e80cff6bde37336873e9e4dcdd6f59a5e4",
+      "13e070970ec7c0a27c11a6500b7cd20b59a72f1e74b5afe9e34d6c6907280b79",
+      "536509627a6383e7001c12006ef9170b816f2e990dda44f10d4b20a4dd69cf5f",
+      "18ac671c3a45f4867e63f137286f17dc91c246b207e6ced5428d7945cdde63e6",
+      "7fbc4efc5596a1b4845a3d8f57402b015a734029d68c6b91e8ae92de694088af",
+      "5bfe2ba0c192eaa2bb64c09a9fd449ea8eed8fe75fa7afd82fc347d6ba544ed2",
+      "1f17725cda1e2581ffbceb1b42e32395c7775efae13f1bd83e8f9f15b3eaf9b5",
+      "8b9755b229aaec0cfc063d3719ea77efbee949188360df30b07de56e0e90a59c",
+      "10024c944b1104b75238e0816398880ff53998981f99641b4bf037e9d12382d8"
+    ]
+  },
+  "files": {
+    "bank_statements/bank_statement_2026-12.csv": "567973b84e22785a4c061a4f035affdb69f3ecd1cd2b8a7074139edcdb2259dd",
+    "bank_statements/bank_statement_2026-12_reupload.csv": "567973b84e22785a4c061a4f035affdb69f3ecd1cd2b8a7074139edcdb2259dd",
+    "invoices/01_apex_INV-1001.pdf": "530775adccf97c77eceb7a3884eb12c8571c9d9d3166180f2d3284835ce7d526",
+    "invoices/02_bluepeak_INV-1002.pdf": "509e14982674ae1ef960d5ad2ae37259a260e3b2ba1330085d5bc250bb562770",
+    "invoices/03_cedar_INV-1003.pdf": "9296c93e572fe240f50487837b0b9400441c067236a80d2789ff4134815df9d8",
+    "invoices/04_apex_INV-1002_spelling_variant.pdf": "c779be5d2423e8fd4129854b2a87c902329172387a250a5a73627dd5f0091d0a",
+    "invoices/05_nova_NP-5521.pdf": "9d18f61875aa64b06670f78417ee32d3fbb49dbfc31f4b2bb2c84af3becb18b7",
+    "invoices/06_nova_NP-5521_reupload.pdf": "9d18f61875aa64b06670f78417ee32d3fbb49dbfc31f4b2bb2c84af3becb18b7",
+    "invoices/07_nova_NP-5530_amount_discrepancy.pdf": "308a3c8658326fc44ed8d9e394cd72f49f93fb239f0f92a158924a5f7dc17818",
+    "invoices/08_zarghun_ZCW-0091_unknown_supplier.pdf": "add664a6de5fcd1c07b02523f0766aea818a65812a271f351f434fd99445a43b",
+    "invoices/09_cedar_CIP-7781.pdf": "0381999946ac5251eb038fe0379da73c20bd44eab52b8604843b00354cf1b23f",
+    "invoices/10_bluepeak_BPL-3355_missing_total.pdf": "ac0344abf1adee6ee58fb49f493e282ef18aaaf025f6359c37b099982dd87056"
+  },
+  "managed_files": [
+    "data/synthetic/README.md",
+    "data/synthetic/bank_statements/bank_statement_2026-12.csv",
+    "data/synthetic/bank_statements/bank_statement_2026-12_reupload.csv",
+    "data/synthetic/ground_truth.json",
+    "data/synthetic/invoices/01_apex_INV-1001.pdf",
+    "data/synthetic/invoices/02_bluepeak_INV-1002.pdf",
+    "data/synthetic/invoices/03_cedar_INV-1003.pdf",
+    "data/synthetic/invoices/04_apex_INV-1002_spelling_variant.pdf",
+    "data/synthetic/invoices/05_nova_NP-5521.pdf",
+    "data/synthetic/invoices/06_nova_NP-5521_reupload.pdf",
+    "data/synthetic/invoices/07_nova_NP-5530_amount_discrepancy.pdf",
+    "data/synthetic/invoices/08_zarghun_ZCW-0091_unknown_supplier.pdf",
+    "data/synthetic/invoices/09_cedar_CIP-7781.pdf",
+    "data/synthetic/invoices/10_bluepeak_BPL-3355_missing_total.pdf",
+    "docs/synthetic-data-catalog.md",
+    "data/synthetic/seed_manifest.json"
+  ],
+  "generated_file_sha256": {
+    "data/synthetic/README.md": "f8bc754b5c8e57f01476d7a7e39953287a38860fce2dda66677bd4ee037689fb",
+    "data/synthetic/bank_statements/bank_statement_2026-12.csv": "567973b84e22785a4c061a4f035affdb69f3ecd1cd2b8a7074139edcdb2259dd",
+    "data/synthetic/bank_statements/bank_statement_2026-12_reupload.csv": "567973b84e22785a4c061a4f035affdb69f3ecd1cd2b8a7074139edcdb2259dd",
+    "data/synthetic/ground_truth.json": "6dc16cbb04ef4046600f491457efcc27bc06d8bacab32cae74116933edd86886",
+    "data/synthetic/invoices/01_apex_INV-1001.pdf": "530775adccf97c77eceb7a3884eb12c8571c9d9d3166180f2d3284835ce7d526",
+    "data/synthetic/invoices/02_bluepeak_INV-1002.pdf": "509e14982674ae1ef960d5ad2ae37259a260e3b2ba1330085d5bc250bb562770",
+    "data/synthetic/invoices/03_cedar_INV-1003.pdf": "9296c93e572fe240f50487837b0b9400441c067236a80d2789ff4134815df9d8",
+    "data/synthetic/invoices/04_apex_INV-1002_spelling_variant.pdf": "c779be5d2423e8fd4129854b2a87c902329172387a250a5a73627dd5f0091d0a",
+    "data/synthetic/invoices/05_nova_NP-5521.pdf": "9d18f61875aa64b06670f78417ee32d3fbb49dbfc31f4b2bb2c84af3becb18b7",
+    "data/synthetic/invoices/06_nova_NP-5521_reupload.pdf": "9d18f61875aa64b06670f78417ee32d3fbb49dbfc31f4b2bb2c84af3becb18b7",
+    "data/synthetic/invoices/07_nova_NP-5530_amount_discrepancy.pdf": "308a3c8658326fc44ed8d9e394cd72f49f93fb239f0f92a158924a5f7dc17818",
+    "data/synthetic/invoices/08_zarghun_ZCW-0091_unknown_supplier.pdf": "add664a6de5fcd1c07b02523f0766aea818a65812a271f351f434fd99445a43b",
+    "data/synthetic/invoices/09_cedar_CIP-7781.pdf": "0381999946ac5251eb038fe0379da73c20bd44eab52b8604843b00354cf1b23f",
+    "data/synthetic/invoices/10_bluepeak_BPL-3355_missing_total.pdf": "ac0344abf1adee6ee58fb49f493e282ef18aaaf025f6359c37b099982dd87056",
+    "docs/synthetic-data-catalog.md": "1813a5d35d30b9c127b7051e49e4c00a073edb163e4ecb1ba06622c428355811"
+  }
+}

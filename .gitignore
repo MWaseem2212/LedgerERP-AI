@@ -35,3 +35,6 @@ dist/
 .DS_Store
 Thumbs.db
 '@ | Set-Content .gitignore
+
+# Uploaded invoice documents
+data/uploads/
