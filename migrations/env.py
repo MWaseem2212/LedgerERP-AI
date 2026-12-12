@@ -1,0 +1,49 @@
+from alembic import context
+
+from ledgererp_ai.core.config import settings
+from ledgererp_ai.db.base import Base
+from ledgererp_ai.db.session import engine
+from ledgererp_ai import models  # noqa: F401
+
+
+config = context.config
+
+# Database URL .env se load hogi
+config.set_main_option(
+    "sqlalchemy.url",
+    settings.database_url.replace("%", "%%"),
+)
+
+# SQLAlchemy models ka metadata
+target_metadata = Base.metadata
+
+
+def run_migrations_offline():
+    context.configure(
+        url=settings.database_url,
+        target_metadata=target_metadata,
+        literal_binds=True,
+        dialect_opts={"paramstyle": "named"},
+        compare_type=True,
+    )
+
+    with context.begin_transaction():
+        context.run_migrations()
+
+
+def run_migrations_online():
+    with engine.connect() as connection:
+        context.configure(
+            connection=connection,
+            target_metadata=target_metadata,
+            compare_type=True,
+        )
+
+        with context.begin_transaction():
+            context.run_migrations()
+
+
+if context.is_offline_mode():
+    run_migrations_offline()
+else:
+    run_migrations_online()
