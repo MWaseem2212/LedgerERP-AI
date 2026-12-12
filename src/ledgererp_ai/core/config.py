@@ -16,6 +16,13 @@ class Settings(BaseSettings):
     groq_model: str = "openai/gpt-oss-120b"
     groq_temperature: float = 0.0
 
+    # ERPNext Connector
+    erpnext_url: str | None = None
+    erpnext_api_key: str | None = None
+    erpnext_api_secret: str | None = None
+    erpnext_timeout: float = 15.0
+    erpnext_max_attempts: int = 3
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
